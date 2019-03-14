@@ -36,7 +36,7 @@ The output looks like this.
       Cancelled: 3, 
       Error: 4
    };
-   Contracts.Queries.Payments.PaymentsQuery=function(status) {
+   Core.Contracts.Queries.Payments.PaymentsQuery=function(status) {
       this.status = status;
    };
    Core.Contracts.Queries.Payments.PaymentsQuery.constructor.type="Core.Contracts.Queries.Payments.PaymentsQuery";
@@ -50,5 +50,5 @@ sendQuery: function(query) {
    $.ajax({type: query.constructor.type, data: query}); 
 }
 
-service.sendQuery(new Contracts.Queries.Payments.PaymentsQuery(Core.Contracts.Rest.PaymentStatus.Approved);
+service.sendQuery(new Core.Contracts.Queries.Payments.PaymentsQuery(Core.Contracts.Rest.PaymentStatus.Approved);
 ```
