@@ -17,3 +17,38 @@ Also add a target to be executed
 ``` 
 
 First argument is the dll holding the contracts. The second argument is output path. and third argument is a semicolon-seperated list of abstract base classes that you want to generate contracts for.
+
+### Output
+
+The output looks like this. 
+
+```javascript
+(function() {
+   window.Core = (window.Core || {});
+   window.Core.Contracts = (window.Core.Contracts || {});
+   window.Core.Contracts.Queries = (window.Core.Contracts.Queries || {});
+   window.Core.Contracts.Queries.Payments = (window.Core.Contracts.Queries.Payments || {});
+   window.Core.Contracts.Rest = (window.Core.Contracts.Rest || {});
+
+   Core.Contracts.Rest.PaymentStatus = {
+      WaitingApproval: 0, 
+      Approved: 1, 
+      Cancelled: 3, 
+      Error: 4
+   };
+   Contracts.Queries.Payments.PaymentsQuery=function(status) {
+      this.status = status;
+   };
+   Core.Contracts.Queries.Payments.PaymentsQuery.constructor.type="Core.Contracts.Queries.Payments.PaymentsQuery";
+})();
+```
+
+We ensure we do not overwrite any closures and that Visual studio code completion can pick up the types (Only tested with Resharper). We also add the type to the constructor. This way you can query the type in your service layer something like
+
+```javascript
+sendQuery: function(query) {
+   $.ajax({type: query.constructor.type, data: query}); 
+}
+
+service.sendQuery(new Contracts.Queries.Payments.PaymentsQuery(Core.Contracts.Rest.PaymentStatus.Approved);
+```
