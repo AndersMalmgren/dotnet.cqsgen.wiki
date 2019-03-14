@@ -1,6 +1,6 @@
 ### Welcome to the dotnet.cqsgen wiki!
 
-This is a small tool I did for a customers project. It takes a dll, a collection of baseclasses and outputs all concrete types. It also outputs enums as objects literal. It does not output types that are properties other than enums at this point.
+This is a small tool I did for a customers project. It takes a dll, a collection of baseclasses and outputs all concrete types. It also outputs enums as objects literal and if you have concrete types referenced these will be included too. 
 
 Start with adding the CLi tool reference to  your project
 
