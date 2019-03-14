@@ -5,7 +5,7 @@ This is a small tool I did for a customers project. It takes a dll, a collection
 Start with adding the CLi tool reference to  your project
 
 ```xml
-<DotNetCliToolReference Include="dotnet.cqsgen" Version="1.0.13" />
+<DotNetCliToolReference Include="dotnet.cqsgen" Version="1.0.14" />
 ```
 
 Also add a target to be executed
