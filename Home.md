@@ -1,6 +1,6 @@
 ### Welcome to the dotnet.cqsgen wiki!
 
-This is a small tool I did for a customers project. It takes a dll, a collection of baseclasses and outputs all concrete types as JS. It also outputs enums as objects literal and if you have concrete types referenced these will be included too. 
+This is a small tool I did for a customers project. It takes a dll, a collection of baseclasses and outputs all concrete types as JS/ts. It also outputs enums as objects literal and if you have concrete types referenced these will be included too. 
 
 Start with adding the CLi tool reference to  your project
 
@@ -51,4 +51,32 @@ sendQuery: function(query) {
 }
 
 service.sendQuery(new Core.Contracts.Queries.Payments.PaymentsQuery(Core.Contracts.Rest.PaymentStatus.Approved);
+```
+
+### Typescript
+Added typescript support in 1.0.15. if extension .ts is used the tool will assume typescript output. Example output
+
+```typescript
+namespace Core.Contracts.Rest {
+    export enum PaymentStatus {
+        WaitingApproval = 0,
+        Approved = 1,
+        Cancelled = 3,
+        Error = 4,
+    }
+}
+namespace Core.Contracts.Queries.Payments {
+    export class PaymentsQuery {
+        status: Rest.PaymentStatus;
+        constructor(status:Rest.PaymentStatus) {
+                this.status=status;
+        }
+    }
+    PaymentsQuery["type"]="Core.Contracts.Queries.Payments.PaymentsQuery";
+}
+```
+
+It appends the type name to the constructor you can access it like
+```typescript
+instance.constructor["type"]
 ```
